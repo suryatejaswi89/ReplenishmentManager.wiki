@@ -64,99 +64,57 @@ db.tasks.find({$and:[{"taskOwner": "ObjectId(\"5b9bc06c430a877cb0ea785d\")"},{"A
 db.tasks.update({'status':'in-progress'},{$set:{'status':'completed'}})
 ```
 
-### Design and Implementation of API
+### **Design and Implementation of API**
 
-*Next step is building the API using the Spring framework for all the scenarios.
+* Next step is building the API using the Spring framework for all the scenarios.
 
-**Scenario 1:**
-
-Display sorted list of pending tasks
-
-    *Sorted by first Status, second Rank
-    *Rank should use an algorithm which weighs inputted priority against time estimated to perform the task
-
-**Assumptions:**
-
-The tasks which are in both created and started status are considered to be pending tasks. 
+#### **Scenario 1:**  Display sorted list of pending tasks
 
 **Task Ranking algorithm(priority against estimate)**
 
-*List all the pending tasks from the task lists.
+* List all the pending tasks from the task lists based on the status(pending tasks include both created and started tasks).
 
-*Rank has been calculated by weighing priority of the task against the estimated time.
+* Rank has been calculated by weighing priority of the task against the estimated time.
 
 **Priorities** 
  
 **high** = 3, **medium** =2, **low** = 1 
 
-*Estimation is always in number of days taken to complete the task.
+* Estimation is always in number of days taken to complete the task.
 
-the way i understood the priority is nothing but the value that will be derived from completing a task.
+* The way i understood the priority is nothing but the value that will be derived from completing a task.
 so by dividing value/number of days taken to complete the task will give the value we get for one day
 weightage formula is weightage = ( priority/estimate ) 
 The task with highest weightage will be prioritized.
 
-### Scenario 2:
-
-*User should have ability to track status for individual task
-		o This status will be used to drive other features of app
-
-*Implemented an API which takes the uniqueIdentifier for the task as an input and then returns its status.
-
-
-### Scenario 3:
-
-*Track time in each status after “Started” until “Finished”
-
-**Assumptions:**
+#### **Scenario 2:** User should have ability to track status for individual task. This status will be used to drive other features of app
 
 **Implementation:**
 
-*For tracking the time in each status for a task, the following steps have been followed
-
-*When ever the status is updated , the timestamp is collected and stored.
-
-*Based on this when listing the task, the difference between the time stamps is calculated and saved as time spent in each status
-
-*For example, the dateCreated is assigned when the task is created. When the status is changed to “STARTED” , the timestamp is collected and assigned to startedTimestamp. Then , the difference between these 2 timestamps give the time spent in created status.
+* Implemented an API which takes the uniqueIdentifier from the user as an input and returns the task along with its status
 
 
-**Scenario 4:**
-	
-*Recurring tasks should be duplicated based on recurrence frequency/schedule
+#### **Scenario 3:** Track time in each status after “Started” until “Finished”
 
-**Assumptions:**
+**Implementation:**
 
-*End date for the recurring task is not considered which means task will be repeated based on the frequency forever.
+* For tracking the time in each status for a task, the following steps have been followed
 
-*For simplicity of frequency calculation , monthly recurrence is provided as an option.
+* When ever the status is updated , the timestamp is collected and stored.
 
-**Approach:**
+* Based on this when listing the task, the difference between the time stamps is calculated and saved as time spent in each status
 
-*Every task has a indicator to indicate a recurring task
+* For example, the dateCreated is assigned when the task is created. When the status is changed to “STARTED” , the timestamp is collected and assigned to startedTimestamp. Then , the difference between these 2 timestamps give the time spent in created status.
 
-*if recurring event is true, recurring details will be captured.
 
-*The recurring details include recurring frequency(monthly)
+#### **Scenario 4:** Recurring tasks should be duplicated based on recurrence frequency/schedule
 
-*when the task status is changed to finished, a new task is created with a creation date calculated from the start date of this event and recurring frequency.
+**Implementation:**
 
-*One important design choice made here is that all of the recurring tasks are not created upfront. Next recurring task is created only when current recurring task status is updated to “COMPLETED”. 
+* Every task has a indicator to indicate a recurring task
 
-**Assumptions:**
+* For simplicity frequency will always be in number of days.
 
-    *Any task can have any status from  the following
- 
-        *Created
-        *Started
-        *completed 
+* When a task's status has been updated to "COMPLETED", the isRecurring variable is checked and if its true, it will trigger the creation of the new task with the fields set. This new task will be saved to the database with its unique id.
 
-The status of the task can only be changed from created → started→ completed.
-
-*If the isRecurring condition for any task is true, the recurring task is created only when its status is updated as “COMPLETED”
-
-*Pending tasks include both created and started tasks which have not been completed.
-
-*When ever the task status is changed, the timestamp is captured and stored.
-
-*A task can be created by individual and added to his personalised tasks by keeping the taskOnwerID and assigneeID as same.
+* One important design choice made here is that all of the recurring tasks are not created upfront. Next recurring task is created only when current recurring task status is updated to “COMPLETED”. 
