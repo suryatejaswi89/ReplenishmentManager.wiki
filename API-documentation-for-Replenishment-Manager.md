@@ -41,7 +41,7 @@
 
 **Headers :** content-type - application/json
 
-**RequestBody : **
+**RequestBody :**
 
 description- String describing the task
 taskOwnerID - String identifier of the user creating the task
@@ -51,7 +51,7 @@ date created - Date  date when the task is created
 Priority - integer value showing priority level of the task
 Estimate - integer value showing number of days estimated to complete the task
 
-**Path Parameters: **  not required
+**Path Parameters:**  not required
 
 **Query parameters:** not required
 
@@ -59,7 +59,7 @@ Estimate - integer value showing number of days estimated to complete the task
 
 **HTTP status codes**
 
-**200 **- successfully returned the list of tasks
+**200** - successfully returned the list of tasks
 **503** - db connection error
 
 **Response -model :** 
@@ -97,10 +97,11 @@ Estimate - integer value showing number of days estimated to complete the task
 
 **HTTP status codes**
 
-**200 **- successfully returned the list of tasks
+**200** - successfully returned the list of tasks
 
 **503** - db connection error
-**Response -model **: 
+
+**Response -model:** 
 ```
 [{
     "taskID": "5b9eb5369e5866497ad502d3",
@@ -176,7 +177,7 @@ This method takes a unique task identifier as an input path parameter and uses i
 
 **HTTP status codes**
 
-**200 **- successfully returned the list of tasks
+**200** - successfully returned the list of tasks
 
 **503** - db connection error
 
@@ -219,7 +220,7 @@ This request if for returning the tasks created by that particular user. The nam
 
 **503** - db connection error
 
-**Response -model : **
+**Response -model :**
 ```
 [{
     "taskID": "5b9eb5369e5866497ad502d3",
@@ -256,9 +257,9 @@ This request if for returning the tasks assigned to that particular user. The na
 
 **200** - successfully returned the list of tasks
 
-**503 **- db connection error
+**503** - db connection error
 
-**Response -model : **
+**Response -model :**
 ```
 {
     "taskID": "5b9eb5369e5866497ad502d3",
@@ -284,9 +285,9 @@ This request if for returning the tasks assigned to that particular user. The na
 
 This request is to find the task with the given task id and update its status to the status given as path parameter. If the status of a task is being updated to “COMPLETED” then it checks if that task is recurring task. If yes then it initiates the creation of a recurring task with all the fields set.It the status of the task is being updated as “STARTED” or “COMPLETED” not a recurring task then it returns the task with the updated status.
 
-**Request uri : **/updateStatus/uniqueIdentifier/status/
+**Request uri :** /updateStatus/uniqueIdentifier/status/
 
-**Headers : **content-type - application/json
+**Headers :** content-type - application/json
 
 **Path Parameter :** 
 
@@ -294,9 +295,12 @@ Id : uniqueidentifier for task to fetch it from db
 Status: string to which the current status of task should be updated.
 
 **Reponse:**
-HTTP status codes
-200 - successfully returned the list of tasks
-503 - db connection error
+
+**HTTP status codes**
+
+**200** - successfully returned the list of tasks
+
+**503** - db connection error
 
 **Response -model :** returns task with updated status in JSON format
 ```
@@ -325,19 +329,19 @@ This request will take the id as a parameter and use it to find the task in the 
 
 **Request uri :** /delete/uniqueIdentifier/
 
-**Headers : **content-type - application/json
+**Headers :** content-type - application/json
 
 **Path Parameter :** 
 
 Id : uniqueidentifier for task to fetch it from db
 
-**Reponse:**
+**Response :**
 
 **HTTP status codes**
 
 **200** - successfully returned the list of tasks
 
-**503 **- db connection error
+**503** - db connection error
 
 **Response - model :** A message in string format.
 
@@ -350,7 +354,7 @@ This request is when a user needs to be created and added to db.
  
 **Headers :** content-type - application/json
 
-**RequestBody : **
+**RequestBody :**
 
 fName-  String describing firstname of the user
 
@@ -358,7 +362,7 @@ lName - String describing firstname of the user
 
 designation - String describing the designation of the user
 
-**Path Parameters:**   not required
+**Path Parameters:** not required
 
 **Query parameters:** not required
 
@@ -366,7 +370,7 @@ designation - String describing the designation of the user
 
 **HTTP status codes**
 
-**200 **- successfully returned the list of tasks
+**200**- successfully returned the list of tasks
 
 **503** - db connection error
 
@@ -380,25 +384,3 @@ designation - String describing the designation of the user
 	
 }
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
